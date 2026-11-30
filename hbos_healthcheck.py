@@ -15,7 +15,7 @@ import socket
 from dotenv import load_dotenv
 
 sys.stdout.reconfigure(encoding='utf-8')
-load_dotenv('.env.local')
+load_dotenv('.env.local', override=True)
 
 def check_socket(host, port, timeout=1.0):
     try:
@@ -35,7 +35,7 @@ def check_qdrant(fast_mode=False):
     try:
         headers = {"api-key": key, "Accept": "application/json"}
         req = urllib.request.Request(f"{url.rstrip('/')}/collections", headers=headers)
-        with urllib.request.urlopen(req, timeout=3.0) as resp:
+        with urllib.request.urlopen(req, timeout=6.0) as resp:
             data = json.loads(resp.read().decode('utf-8'))
             cols = [c["name"] for c in data.get("result", {}).get("collections", [])]
             lat = round(time.time() - t0, 3)

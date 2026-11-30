@@ -89,3 +89,6 @@ stage_2026_11_23/
 
 temp_sintesis/
 temp_render/
+
+# Artefacto generado en runtime por hbos_autostart_biometrico.py / hbos_auth_ui.py (DAG 2026-11-30)
+auth_ui_audit.json
