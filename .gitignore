@@ -75,6 +75,7 @@ config/op315-pending.json
 # REA external repo & heavy audio/SQLite binaries
 tools/rea/
 *.aac
+*.db
 data/*.db
 output_masters/temp_blocks/
 output_masters/guiahoy_e2e/temp_assets/

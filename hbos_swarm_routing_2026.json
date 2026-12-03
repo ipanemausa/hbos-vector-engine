@@ -1,0 +1,150 @@
+{
+  "schema_version": "2026-12-02",
+  "architecture": "HBOS Cloud-First Native Swarm Routing (0 SaaS Tax)",
+  "host_profile": {
+    "gateway_endpoint": "http://127.0.0.1:3001/v1",
+    "docker_required": false,
+    "local_heavy_models_enabled": false
+  },
+  "antigravity_swarm_roles": {
+    "coordinator": "gemini-4-neon-high",
+    "worker": "gemini-4-hydrogen-high",
+    "verifier": "gemini-4-carbon-high",
+    "embedding": "gemini-embedding-2 (768d Cosine)"
+  },
+  "freellmapi_mcp": {
+    "server_name": "hbos-freellmapi",
+    "base_url": "http://127.0.0.1:3001/v1",
+    "probe_list_models": {
+      "total_models": 292,
+      "source": "http"
+    },
+    "probe_chat": {
+      "model_requested": "auto",
+      "served_model": "gemini-2.5-flash",
+      "_routed_via": {
+        "platform": "google",
+        "model": "gemini-2.5-flash"
+      },
+      "latency_ms": 2367,
+      "sample_chars": 2253
+    },
+    "sub_roles": {
+      "default": {
+        "chain": "auto",
+        "http_status": 200,
+        "served_model": "gemini-2.5-flash",
+        "_routed_via": {
+          "platform": "google",
+          "model": "gemini-2.5-flash"
+        },
+        "hops": 1,
+        "latency_ms": 1443,
+        "sample_chars": 1395,
+        "completion_tokens": 252,
+        "timestamp": "2026-12-02T20:27:46.664974+00:00"
+      },
+      "reasoning": {
+        "chain": "auto:reasoning",
+        "http_status": 200,
+        "served_model": "qwen/qwen3.8-27b",
+        "_routed_via": {
+          "platform": "groq",
+          "model": "qwen/qwen3.8-27b"
+        },
+        "hops": 1,
+        "latency_ms": 2809,
+        "sample_chars": 1437,
+        "completion_tokens": 256,
+        "timestamp": "2026-12-02T20:27:49.729566+00:00"
+      },
+      "code": {
+        "chain": "auto:code",
+        "http_status": 200,
+        "served_model": "openai/gpt-oss-120b",
+        "_routed_via": {
+          "platform": "groq",
+          "model": "openai/gpt-oss-120b"
+        },
+        "hops": 1,
+        "latency_ms": 1312,
+        "sample_chars": 711,
+        "completion_tokens": 256,
+        "timestamp": "2026-12-02T20:27:51.292932+00:00"
+      },
+      "fast": {
+        "chain": "auto:fast",
+        "http_status": 200,
+        "served_model": "qwen/qwen3.8-27b",
+        "_routed_via": {
+          "platform": "groq",
+          "model": "qwen/qwen3.8-27b"
+        },
+        "hops": 1,
+        "latency_ms": 2085,
+        "sample_chars": 1504,
+        "completion_tokens": 256,
+        "timestamp": "2026-12-02T20:27:53.629520+00:00"
+      },
+      "long_context": {
+        "chain": "auto:long-context",
+        "http_status": 200,
+        "served_model": "gemini-2.5-flash",
+        "_routed_via": {
+          "platform": "google",
+          "model": "gemini-2.5-flash"
+        },
+        "hops": 1,
+        "latency_ms": 1657,
+        "sample_chars": 1388,
+        "completion_tokens": 252,
+        "timestamp": "2026-12-02T20:27:55.537529+00:00"
+      }
+    }
+  },
+  "db_remediation_summary": {
+    "backup_path": "C:\\Users\\ipane\\backup_hbos\\freeapi_db_2026-12-02.db",
+    "backup_sha256": "33CA9DA31D61EA32E97ECAA9C878C133E5069F9FE842FFFCA41250C2929A0BA4",
+    "disabled_broken_models": [
+      {
+        "id": 625,
+        "platform": "openrouter",
+        "model_id": "meta/muse-spark-1.3",
+        "reason": "502 empty_completion / 402 out_of_credits"
+      },
+      {
+        "id": 3,
+        "platform": "google",
+        "model_id": "gemini-2.5-flash-lite",
+        "reason": "404 model_not_found upstream"
+      },
+      {
+        "id": 413,
+        "platform": "cloudflare",
+        "model_id": "@cf/qwen/qwen3.8-27b",
+        "reason": "502 empty_completion"
+      },
+      {
+        "id": 100,
+        "platform": "nvidia",
+        "model_id": "nvidia/nemotron-3-super-120b-a12b",
+        "reason": "404/410 model EOL upstream"
+      }
+    ],
+    "disabled_unkeyed_profile_entries": [
+      {
+        "profile": "reasoning",
+        "pm_id": 434,
+        "platform": "zhipu",
+        "model_id": "glm-4.5-flash"
+      },
+      {
+        "profile": "code",
+        "pm_id": 442,
+        "platform": "mistral",
+        "model_id": "codestral-latest"
+      }
+    ],
+    "ollama_local_models_enabled_in_db": 0
+  }
+}
