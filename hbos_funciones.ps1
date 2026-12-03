@@ -35,3 +35,5 @@ c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE '%op%
 print('  Tablas op:', [r[0] for r in c.fetchall()])
 "@
 }
+
+if (Test-Path "$PSScriptRoot\hbos_multialt_policy.ps1") { . "$PSScriptRoot\hbos_multialt_policy.ps1" }
