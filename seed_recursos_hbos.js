@@ -7,7 +7,10 @@
 import crypto from "crypto";
 
 const QDRANT_URL = process.env.QDRANT_URL || "https://38f50573-516c-4d44-a391-eb35457eeada.us-east4-0.gcp.cloud.qdrant.io";
-const QDRANT_API_KEY = process.env.QDRANT_API_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIiwiZXhwIjoyMTAzNTY3NDE0LCJzdWJqZWN0IjoiYXBpLWtleTozYmE3YTQ3ZC1hN2QzLTRmMDktOWY2Ny0xY2RmODAzYjlmNGYifQ.QDvkb89UU_j72W3auMM6O_hg39EMsiSP0CF7ojT4c-s";
+const QDRANT_API_KEY = process.env.HBOS_SEED_JWT || process.env.QDRANT_API_KEY;
+if (!QDRANT_API_KEY) {
+  throw new Error("Missing required environment variable: HBOS_SEED_JWT or QDRANT_API_KEY");
+}
 const COLLECTION = "recursos_hbos";
 
 // Generador de vector determinista R384 normalizado
