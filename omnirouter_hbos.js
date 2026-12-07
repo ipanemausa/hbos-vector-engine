@@ -3,7 +3,7 @@ import cors from "cors";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { createHash } from "crypto";
+import { createHash, timingSafeEqual } from "crypto";
 import vectorEngine from "./vector_engine.js";
 import openclawOrchestrator from "./openclaw-orchestrator.js";
 
@@ -151,6 +151,48 @@ function embedFallback(texto) {
   return vector;
 }
 
+const SECRET_PATTERNS_R30 = /(eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|xox[baprs]-[0-9A-Za-z-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/;
+
+function verifyIngestAuth(req) {
+  const expected = process.env.HBOS_INGEST_TOKEN;
+  if (!expected || typeof expected !== "string" || expected.trim() === "") {
+    return { ok: false, status: 503, error: "ingest_token_not_configured" };
+  }
+  let provided = req.headers["x-hbos-ingest-token"];
+  if (!provided && typeof req.headers.authorization === "string") {
+    const auth = req.headers.authorization.trim();
+    if (auth.toLowerCase().startsWith("bearer ")) {
+      provided = auth.slice(7).trim();
+    }
+  }
+  if (!provided || typeof provided !== "string") {
+    return { ok: false, status: 401, error: "unauthorized" };
+  }
+  const a = Buffer.from(expected, "utf8");
+  const b = Buffer.from(provided, "utf8");
+  if (a.length !== b.length || !timingSafeEqual(a, b)) {
+    return { ok: false, status: 401, error: "unauthorized" };
+  }
+  return { ok: true };
+}
+
+function deterministicCaseUuid(rawId) {
+  const bytes = Buffer.from(createHash("sha256").update("hbos:casos_uso:" + String(rawId)).digest().subarray(0, 16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x50;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const h = bytes.toString("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
+}
+
+function containsSecretPattern(obj) {
+  try {
+    const serialized = typeof obj === "string" ? obj : JSON.stringify(obj ?? {});
+    return SECRET_PATTERNS_R30.test(serialized);
+  } catch {
+    return true;
+  }
+}
+
 async function qdrantSearch(vector, topK) {
   const url = QDRANT_URL + "/collections/" + COLLECTION + "/points/search";
   const res = await fetch(url, {
@@ -177,6 +219,7 @@ app.get("/", (req, res) => {
     endpoints: [
       "/v1/health",
       "/v1/buscar",
+      "/v1/casos-uso/upsert",
       "/v1/openclaw/status",
       "/v1/openclaw/cpm",
       "/v1/openclaw/orchestrate",
@@ -237,6 +280,109 @@ app.post("/v1/buscar", async (req, res) => {
     const code = msg.includes("403") ? 403 : msg.includes("ENOTFOUND") ? 502 : 500;
     return res.status(code).json({
       error: "qdrant_error",
+      codigo: code,
+      detalle: msg
+    });
+  }
+});
+
+// Ingesta Autenticada e Idempotente en casos_uso_hbos (Regla R30)
+app.post("/v1/casos-uso/upsert", async (req, res) => {
+  const auth = verifyIngestAuth(req);
+  if (!auth.ok) {
+    return res.status(auth.status).json({ ok: false, error: auth.error });
+  }
+
+  const body = req.body ?? {};
+  const dryRun = Boolean(body.dry_run);
+  const rawItems = Array.isArray(body.items)
+    ? body.items
+    : (body.id !== undefined || body.descripcion !== undefined ? [{ id: body.id, descripcion: body.descripcion, payload: body.payload }] : null);
+
+  if (!Array.isArray(rawItems) || rawItems.length === 0) {
+    return res.status(400).json({ ok: false, error: "items_requeridos" });
+  }
+  if (rawItems.length > 50) {
+    return res.status(400).json({ ok: false, error: "max_50_items_por_lote" });
+  }
+
+  for (const item of rawItems) {
+    if (!item || typeof item.id !== "string" || item.id.trim() === "" || typeof item.descripcion !== "string" || item.descripcion.trim() === "") {
+      return res.status(400).json({ ok: false, error: "item_invalido_id_y_descripcion_requeridos" });
+    }
+    if (containsSecretPattern(item.descripcion) || containsSecretPattern(item.payload || {})) {
+      return res.status(400).json({ ok: false, error: "r30_secret_guard_rejected", id: item.id });
+    }
+  }
+
+  if (!dryRun && (!QDRANT_URL || !QDRANT_KEY)) {
+    return res.status(503).json({
+      ok: false,
+      error: "credenciales_faltantes",
+      mensaje: "QDRANT_URL o QDRANT_API_KEY no estan en Vercel Secrets."
+    });
+  }
+
+  const results = [];
+  try {
+    for (const item of rawItems) {
+      const cleanId = item.id.trim();
+      const cleanDesc = item.descripcion.trim();
+      const pointId = deterministicCaseUuid(cleanId);
+
+      if (dryRun) {
+        results.push({
+          id: cleanId,
+          point_id: pointId,
+          vector_dims: VECTOR_SIZE,
+          dry_run: true,
+          status: "validated"
+        });
+        continue;
+      }
+
+      let vector;
+      let fuente_embedding;
+      try {
+        vector = await embedGemini(cleanDesc);
+        fuente_embedding = "gemini";
+      } catch (err) {
+        vector = embedFallback(cleanDesc);
+        fuente_embedding = "fallback_sha256";
+        console.warn("[HBOS] Gemini API fallo en upsert, usando fallback:", err.message);
+      }
+
+      const safePayload = (item.payload && typeof item.payload === "object" && !Array.isArray(item.payload)) ? item.payload : {};
+      await vectorEngine.addCase(pointId, cleanDesc, vector, {
+        ...safePayload,
+        source_id: cleanId,
+        source: "SISTEMA-PC/REGISTRO",
+        ingested_at: new Date().toISOString()
+      });
+
+      results.push({
+        id: cleanId,
+        point_id: pointId,
+        vector_dims: VECTOR_SIZE,
+        fuente_embedding,
+        dry_run: false,
+        status: "upserted"
+      });
+    }
+
+    return res.json({
+      ok: true,
+      collection: COLLECTION,
+      dry_run: dryRun,
+      processed: results.length,
+      results
+    });
+  } catch (err) {
+    const msg = err.message || String(err);
+    const code = msg.includes("403") ? 403 : msg.includes("ENOTFOUND") ? 502 : 500;
+    return res.status(code).json({
+      ok: false,
+      error: "qdrant_upsert_error",
       codigo: code,
       detalle: msg
     });
