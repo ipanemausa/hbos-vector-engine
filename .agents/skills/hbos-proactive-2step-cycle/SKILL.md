@@ -42,3 +42,13 @@ Verify free RAM (`FreeGB >= 0.75`), `127.0.0.1:3001/health` (`200`), `rclone lis
    - Logs completion to `G:\My Drive\SISTEMA-PC\MEMORY.md` and stages `G:\My Drive\SISTEMA-PC\REGISTRO\<cycle>.json` (`matrix_ingestion: "READY"` for `casos_uso_hbos`).
    - Generates `03_paquete_publicacion\SKILL-DISTILLATION-DRAFT.md` so validated improvements become reusable skills.
 3. Finish by running `creative-node-preflight.ps1 -Mode SyncState`, `sync-tablero-universal.ps1` (preserving `<!-- ARCHER_BLOCK_START -->...<!-- ARCHER_BLOCK_END -->`), and `hbos-gate.ps1 -Fase POST`.
+
+## Multi-Agent / Multi-Model Workflow (`run_workflow`)
+- **Executable Script:** `scripts/workflows/hbos_multiagent_video_workflow.py` (mirrored in `G:\My Drive\HBOS_Qdrant_Engine\02_PIPELINE_WORKFORCE\_WORKFLOWS\hbos_multiagent_video_workflow.py`).
+- **Dual Brand Profiles (Strict Isolation):** `brand_profile = "guiahoy" | "marito_protocolo_hoyos"`, `aspect_ratio = "16:9" | "9:16"`, `mode = "preflight_audit" | "phase1_blueprint" | "full_production"`.
+- **5-Node Sequential Multi-Model Topology (`HBOS_MULTIAGENT_TOPOLOGY_01` + `dag-ram-guard`):**
+  1. `node_0_preflight` (`flash_lite`) — PhaseZero RAM (`>= 0.75 GB`), gateway `:3001`, source & isolation gate.
+  2. `node_1_creative_director` (`pro`) — Beat-grid script, verbatim narration lock & `shot-director` timeline JSON.
+  3. `node_2_art_director_3d` (`flash`) — Brand asset & official `.gov`/`.mil`/Vault provenance + Nano Banana / Three.js layer audit.
+  4. `node_3_hyperframes_audio` (`flash`) — `HyperFrames` (`--low-memory-mode`) + `Three.js` + `-14 LUFS` audio + Playwright `webapp-testing` spec.
+  5. `node_4_qa_verifier` (`flash_lite`) — Deterministic `@verifier` audit (`R30=0`, `PII=0`, `auto_publish=false`, zero cross-brand leaks) -> writes `02_borrador_validacion\WORKFLOW-HANDOFF-LEDGER.json`.
