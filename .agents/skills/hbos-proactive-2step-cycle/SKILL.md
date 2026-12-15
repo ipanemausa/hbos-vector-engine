@@ -46,6 +46,7 @@ Verify free RAM (`FreeGB >= 0.75`), `127.0.0.1:3001/health` (`200`), `rclone lis
 ## Multi-Agent / Multi-Model Workflow (`run_workflow`)
 - **Executable Script:** `scripts/workflows/hbos_multiagent_video_workflow.py` (mirrored in `G:\My Drive\HBOS_Qdrant_Engine\02_PIPELINE_WORKFORCE\_WORKFLOWS\hbos_multiagent_video_workflow.py`).
 - **Dual Brand Profiles (Strict Isolation):** `brand_profile = "guiahoy" | "marito_protocolo_hoyos"`, `aspect_ratio = "16:9" | "9:16"`, `mode = "preflight_audit" | "phase1_blueprint" | "full_production"`.
+- **Mandatory Visual Engine (2026-12-15 Permanent Rule):** `full_motion_3d_threejs_hyperframes` — build true 3D WebGL (`Three.js` + `HyperFrames` `hf-seek`) scenes with animated geometry & 3D camera flight, NEVER static 2D plate slideshows.
 - **5-Node Sequential Multi-Model Topology (`HBOS_MULTIAGENT_TOPOLOGY_01` + `dag-ram-guard`):**
   1. `node_0_preflight` (`flash_lite`) — PhaseZero RAM (`>= 0.75 GB`), gateway `:3001`, source & isolation gate.
   2. `node_1_creative_director` (`pro`) — Beat-grid script, verbatim narration lock & `shot-director` timeline JSON.
