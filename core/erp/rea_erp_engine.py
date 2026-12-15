@@ -24,15 +24,10 @@ from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
 )
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.enums import TA_RIGHT, TA_CENTER, TA_LEFT
 
 
 def dec(val: Any) -> Decimal:
     return Decimal(str(val)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-
-
-def dec4(val: Any) -> Decimal:
-    return Decimal(str(val)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
 
 
 class HybridFiscalEngine:
@@ -281,8 +276,6 @@ class HybridFiscalEngine:
         indirect_rate = active_prof["indirect_tax_rate"]
         indirect_tax_amt = dec(subtotal * indirect_rate)
 
-        # US Nexus / State Service Digital Tax component if issuer is US and client is LATAM
-        us_nexus_rate = issuer_prof["indirect_tax_rate"] if (issuer_jurisdiction.startswith("US-") and item.get("us_hardware_component", True)) else Decimal("0.00")
         # Keep clean separated tax lines
         tax_breakdown = []
 
