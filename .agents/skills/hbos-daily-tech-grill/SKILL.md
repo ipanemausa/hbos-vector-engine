@@ -1,9 +1,9 @@
 ---
 name: hbos-daily-tech-grill
-description: Daily Technology & Applied AI cinema video interview (/grill-me) and V3 full-motion execution standard ($0 arbitrage, mandatory custom 3D cyber-tunnel cover + closing credits, high-retention script hook, cue/exposure QA, AI Studio voice fallback, YouTube authenticity shield, transparent outline-only neon boxes, hollow neon text, Qdrant dedup, -14.0 LUFS, HITL gate).
+description: Daily Technology & Applied AI cinema video interview (/grill-me) and V3 full-motion execution standard ($0 arbitrage, mandatory custom 3D cover front + rolling closing credits, solid 2-color editorial typography inside transparent boxes, ZERO third-party logos, ZERO comment baiting, bilingual voice fallback, YouTube authenticity & Meta CMP shield, Qdrant dedup, -14.0 LUFS, pilot-before-scale & blocker-first gates).
 ---
 
-# HBOS Daily Tech & Applied AI Cinema (`hbos-daily-tech-grill` · `v1.2.0`)
+# HBOS Daily Tech & Applied AI Cinema (`hbos-daily-tech-grill` · `v1.3.0`)
 
 Daily standardized video production workflow for **Antigravity IDE (`2.10+`)** and **Antigravity App (`2.41.1+`)**, built on [video-engine-policy.json](file:///C:/Users/ipane/hbos-deploy/sistema-pc/video-engine-policy.json) (`v2.0.0`) and `hbos-video-arbitrage-0cost`.
 
@@ -26,7 +26,7 @@ Before spending credits or generating media, run `Q1–Q8` (Phase 0 RAM & Qdrant
 - **Q3 (Idioma y voz):** `ES`, `EN` o `ES + EN` (frase final completa, pausa vocal `0.85–1.05 s` antes de créditos, `-14.0 LUFS`).
 - **Q4 (Aislamiento de marca):** Confirmar identidad **Guía Hoy** (`SELLO-GUIA-HOY-OFICIAL-v7.webp`, avatar/voz Guía Hoy, 100 % aislada de proyectos externos).
 - **Q5 (Ángulo y tono):** Divulgación ejecutiva, análisis técnico profundo, alerta estratégica o caso verificable.
-- **Q6 (Estética visual + Carátula + Créditos obligatorios):** Confirmar 100 % video en movimiento real (`Veo 3.1 Lite` / arbitraje `$0`), **cajas compactas 100 % transparentes solo contorno neón**, **letras huecas/perfiladas traslúcidas**, **carátula 3D de túnel cibernético con destello neón/dorado y título exacto del episodio al inicio**, y **créditos metálicos/neón al cierre**.
+- **Q6 (Estética visual + Carátula + Créditos obligatorios):** Confirmar 100 % video en movimiento real (`Veo 3.1 Lite` / arbitraje `$0`), **cajas compactas 100 % transparentes con borde fino neutro** (**sin logos de terceros** en portada ni interior), **tipografía sólida rellena en 2 colores** (`#FFFFFF` + `#4ADE80` solo en nombres de modelos, o perfil neón según marca), **carátula 3D animada completa adelante**, y **créditos rodantes transparentes atrás**.
 - **Q7 (Rigor documental):** Distinguir claramente investigación/demostración de despliegue operativo real.
 - **Q8 (Compuerta HITL):** `auto_publish=false`; aprobar Plan de Fase 1 (guion `10` segmentos + `12` planos) antes de ejecutar Fase 2.
 
@@ -47,10 +47,23 @@ Before spending credits or generating media, run `Q1–Q8` (Phase 0 RAM & Qdrant
    - Primary: `edge-tts` / `Guiahoy_MASTER_48k_menos14LUFS` / `Fish Audio` (preserving full natural vocal decay + `0.85–1.05 s` breathing pause before credits).
    - Fallback: **Google AI Studio (`Generate Speech`)** with prompt-directed documentary delivery at `$0`.
 5. **YouTube Authenticity & Quota Split:**
-   - Pair verified original research (DeepMind, DARPA, NASA, NIST, CISA) with unique **Guía Hoy** hollow-neon identity and genuine scene variety; always separate Phase 1 (`/grill-me` + script) from Phase 2 (heavy rendering) to protect free quotas.
+   - Pair verified original research (DeepMind, DARPA, NASA, NIST, CISA) with unique brand identity and genuine scene variety; always separate Phase 1 (`/grill-me` + script) from Phase 2 (heavy rendering) to protect free quotas.
 
-## 5. Locked Hollow-Neon & Outline-Only CSS Standard (Playwright RGBA Overlays)
-Every HUD box and caption must keep background footage unobstructed:
+6. **Archer 5-Point Operational & Monetization Shield (`v1.3.0` Mandatory):**
+   - **Blocker-First Order:** Before scaling video volume for any creator/channel, identify and clear the single active gate blocking payouts or publishing (e.g., Tax/W-9 wizard dead-end on Facebook Payouts) first.
+   - **Pilot Before Scale:** For multi-block plans (e.g., Block 1 / 2 / 3), run **Block 1 alone** as a pilot, measure real performance at **`30 min`**, **`24 h`**, and **`7 d`**, and scale only if the pilot moves the needle.
+   - **Verify Before Asserting:** Every platform rule or numeric cap (topics, hashtags, eligibility, cooldowns) must cite a same-day **official** platform source URL (`facebook.com`, `support.google.com`, etc.); anything from secondary guides or unconfirmed tools MUST be explicitly labeled `"sin verificar"` — never stated as fact.
+   - **Fixed Publication Shield Checklist (Default, Not Per-Piece):**
+     - **ZERO third-party company/model logos** in covers, thumbnails, or inside videos (solid editorial text names only + original 3D visuals).
+     - **`AI info` disclosure label ON** on Meta/YouTube when using synthetic voice/video.
+     - **Closed captions `.srt`** matching the spoken language + **3–5** targeted hashtags + Composer Topics (matching platform UI).
+     - **ZERO Comment Baiting:** Ban repetitive keyword prompts (*"Comenta CIBER"* / *"Escribe SÍ"*). Close with an authentic open-ended question + native bio/pinned link to Broadcast or WhatsApp Channel.
+   - **Platform-Real Automation Only:** Match automation architecture strictly to account capabilities (e.g., Personal Profile in Professional Mode -> manual/pinned native Channel links; Meta Graph API Webhooks/`private_replies` -> verified Facebook Page only, never promise Page APIs on a Personal Profile).
+
+## 5. Visual Overlay & Clean Transparency Standard (Playwright RGBA Overlays)
+Every HUD box and caption must keep background footage unobstructed (`CERO` solid dark cards, `CERO` third-party logos).
+- **V3 Editorial Solid Standard (Default for High Contrast & Mobile Clarity):** Solid white (`#FFFFFF`) + accent mint-green (`#4ADE80`) exclusively on model/system names, inside 100% transparent thin-bordered boxes (`border: 1.6px solid rgba(255,255,255,0.56)`), dark cinema drop-shadow (`0 3px 12px rgba(0,0,0,0.96)`), and fluent bilingual speech (`es-US-AlonsoNeural` / `AndrewMultilingualNeural` with zero `...` breaks).
+- **Optional Outline-Only Neon CSS (when neon aesthetic is explicitly selected):**
 ```css
 .neon-box {
   display: inline-block;
