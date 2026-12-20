@@ -3,7 +3,7 @@ name: hbos-daily-tech-grill
 description: Daily Technology & Applied AI cinema video interview (/grill-me) and V3 full-motion execution standard ($0 arbitrage, mandatory custom 3D cover front + rolling closing credits, solid 2-color editorial typography inside transparent boxes, ZERO third-party logos, ZERO comment baiting, bilingual voice fallback, YouTube authenticity & Meta CMP shield, Qdrant dedup, -14.0 LUFS, pilot-before-scale & blocker-first gates).
 ---
 
-# HBOS Daily Tech & Applied AI Cinema (`hbos-daily-tech-grill` · `v1.3.0`)
+# HBOS Daily Tech & Applied AI Cinema (`hbos-daily-tech-grill` · `v1.4.0`)
 
 Daily standardized video production workflow for **Antigravity IDE (`2.10+`)** and **Antigravity App (`2.41.1+`)**, built on [video-engine-policy.json](file:///C:/Users/ipane/hbos-deploy/sistema-pc/video-engine-policy.json) (`v2.0.0`) and `hbos-video-arbitrage-0cost`.
 
@@ -31,9 +31,11 @@ Before spending credits or generating media, run `Q1–Q8` (Phase 0 RAM & Qdrant
 - **Q8 (Compuerta HITL):** `auto_publish=false`; aprobar Plan de Fase 1 (guion `10` segmentos + `12` planos) antes de ejecutar Fase 2.
 
 ## 4. High-Retention Script, Cover/Credits, Voice & Authenticity Contracts (`v1.2.0`)
-1. **Mandatory Episode Cover & Closing Credits Lock (`RULE_COVER_CREDITS_DAILY_01`):**
-   - **Opening Cover (`clip11` + custom 3D title HUD, `3.5–4.5 s`):** Dedicated 3D cyber-tunnel / neon-gold flythrough opening customized with the episode's exact title, **Guía Hoy** official seal (`SELLO-GUIA-HOY-OFICIAL-v7.webp`), and active motion from Frame 0.
-   - **Closing Credits / Outro (`clip12` + metallic/neon overlay, `6.5–7.5 s`):** Dedicated lower-third motion shot displaying **Guía Hoy** identity, verified institutional sources, illustrative-recreation disclosure, and clean fade-out after the `0.85–1.05 s` pre-credits vocal breath.
+1. **Mandatory Episode Cover & Closing Credits Lock (`RULE_COVER_CREDITS_DAILY_01` · `v1.4.0`):**
+   - **NO-REPEAT-COVER (Hard Rule):** NEVER reuse `"FRONTERA TECNOLÓGICA"` or any identical intro video across episodes. Every episode opens immediately at **`t = 0.00 s`** (`4.0–4.5 s`) on a unique episode-specific 3D background (`clip11`, NEVER horizontally flipped on cover) displaying that **episode's exact title** (e.g., `IA FÍSICA` in ES / `PHYSICAL AI` in EN) plus its featured model name in a distinct accent color.
+   - **MODEL-ENGLISH-VOICE (Hard Rule):** Every model/lab name (e.g., `Gemini Robotics 2.5`, `Gemini 4 Argon`, `Google DeepMind`) MUST be pronounced in **clear native English** in BOTH ES and EN editions using a **Multilingual Neural voice** (e.g., `en-US-BrianMultilingualNeural` for ES, `en-US-AndrewMultilingualNeural` for EN) with natural pauses — NEVER monolingual Spanish phonetics and NEVER mid-sentence voice splices.
+   - **MODEL-COLOR-HIGHLIGHT (Hard Rule):** Inside every character generator / overlay caption, model/system names MUST appear in a **distinct high-contrast solid color** (`#4ADE80` mint on ES, `#38BDF8` sky-cyan on EN) against solid `#FFFFFF` body text inside 100% transparent thin-bordered boxes.
+   - **Closing Credits / Outro (`clip12` + transparent rolling overlay, `6.0–7.0 s`):** Dedicated lower-third motion shot displaying episode identity, verified institutional sources, illustrative-recreation disclosure, and clean fade-out after the `0.85–1.05 s` pre-credits vocal breath.
    - **Strict Brand Separation:** Never inject external brand names or seals into Guía Hoy episodes.
 2. **High-Retention Script Formula:**
    - **Action Hook (`< 15` words):** Start immediately with a person or technology in motion (ban `"¿Sabías que...?"`).
