@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-26T00:44:00-05:00",
+  "host": "DESKTOP-BUSONST",
+  "primary_route": "freellmapi",
+  "docker_enabled": false,
+  "qdrant_mode": "read_only_compaction_only",
+  "providers": {
+    "freellmapi": {
+      "status": "ACTIVE_PRIMARY",
+      "base_url": "http://127.0.0.1:3001/v1",
+      "env_url_key": "FREELLMAPI_URL",
+      "env_api_key": "FREELLMAPI_KEY",
+      "key_file_fallback": "config/freellmapi-key.txt",
+      "cost_tier": "zero_cost",
+      "data_policy": "local_router_managed"
+    },
+    "omnirouter_local": {
+      "status": "ACTIVE_FALLBACK",
+      "local_files": [
+        "omnirouter_hbos.js",
+        "hbos_unified_gateway.py",
+        "gateway_config.json"
+      ],
+      "cost_tier": "zero_cost",
+      "notes": "No standalone OMNIROUTER_URL/KEY configured; falls back via local gateway."
+    },
+    "openrouter_intellect4": {
+      "status": "OPTIONAL_DISABLED",
+      "model_id": "prime-intellect/intellect-4:free",
+      "env_api_key_present": false,
+      "data_policy": "public_non_sensitive_only",
+      "notes": "Disabled per owner directive to use FreeLLMAPI as primary zero-cost route."
+    },
+    "nvidia_nim": {
+      "status": "OPTIONAL_DISABLED",
+      "env_api_key_present": false,
+      "cost_tier": "free_credits_if_provisioned",
+      "notes": "No NVIDIA_API_KEY/NVAPI_KEY provisioned; keep disabled until approved."
+    },
+    "meta_muse_archer": {
+      "status": "ASYNC_FILE_BACKED",
+      "env_api_key_present": false,
+      "queue_dir": "artifacts/freellmapi_queue",
+      "notes": "Async file/Drive handoff only; never share active browser tab with another agent."
+    },
+    "qdrant_cloud": {
+      "status": "ACTIVE_READ_ONLY",
+      "env_url_present": true,
+      "env_api_key_present": true,
+      "vector_dim": 768,
+      "schema_mutation_allowed": false
+    }
+  }
+}

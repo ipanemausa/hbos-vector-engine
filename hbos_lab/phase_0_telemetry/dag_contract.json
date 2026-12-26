@@ -1,0 +1,68 @@
+{
+  "lab_version": "0.1.0",
+  "primary_provider": "freellmapi",
+  "default_model": "auto:reasoning",
+  "light_fallback_model": "auto:fast",
+  "concurrency_policy": {
+    "normal_max_parallel": 2,
+    "low_ram_threshold_pct": 35,
+    "low_ram_max_parallel": 1
+  },
+  "global_limits": {
+    "preflight_max_tokens_in": 4000,
+    "preflight_max_ram_mb": 1500,
+    "os_free_ram_abort_floor_mb": 768,
+    "chars_per_token_est": 3.8,
+    "framing_overhead_tokens": 250,
+    "client_overhead_ram_mb": 120
+  },
+  "telemetry_schema": [
+    "run_id",
+    "ts",
+    "phase",
+    "agent",
+    "model",
+    "ram_peak_mb",
+    "tokens_in",
+    "tokens_out",
+    "latency_ms",
+    "status"
+  ],
+  "agents": {
+    "pre_research": {
+      "input": "env key booleans, provider_readiness.json, :3001/v1/models",
+      "output": "phase_0_telemetry/provider_readiness.json",
+      "max_tokens_in": 1500,
+      "max_tokens_out": 800,
+      "max_ram_mb": 250
+    },
+    "architect": {
+      "input": "provider_readiness.json, hard constraints",
+      "output": "phase_0_telemetry/dag_contract.json",
+      "max_tokens_in": 2000,
+      "max_tokens_out": 1000,
+      "max_ram_mb": 250
+    },
+    "gatekeeper": {
+      "input": "node request (prompt, model, phase, sensitivity) + OS free RAM",
+      "output": "allow/intercept decision + telemetry.jsonl row",
+      "max_tokens_in": 4000,
+      "max_tokens_out": 500,
+      "max_ram_mb": 300
+    },
+    "eval": {
+      "input": "benchmarks/suite_config.json (5 non-sensitive specs)",
+      "output": "benchmarks/results/<run_id>.jsonl",
+      "max_tokens_in": 3500,
+      "max_tokens_out": 1200,
+      "max_ram_mb": 600
+    },
+    "deduction_synthesizer": {
+      "input": "eval results JSONL + prior e_{t-1} + competing alternatives",
+      "output": "postmortems/<run_id>.md",
+      "max_tokens_in": 3000,
+      "max_tokens_out": 1200,
+      "max_ram_mb": 400
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "suite_version": "0.2.0",
+  "sensitivity": "public",
+  "provider": "freellmapi",
+  "benchmarks": [
+    {
+      "id": "b1_compaction",
+      "name": "Context Compaction",
+      "model": "auto:fast",
+      "weight": 0.2,
+      "max_tokens_out": 200,
+      "prompt": "Summarize the following 3 facts into one compact sentence preserving every number: Fact A: port 3001 serves FreeLLMAPI. Fact B: vector dim is 768. Fact C: RAM abort floor is 768 MB.",
+      "must_contain": ["3001", "768", "MB"]
+    },
+    {
+      "id": "b2_json",
+      "name": "Strict JSON Compliance",
+      "model": "auto:fast",
+      "weight": 0.2,
+      "max_tokens_out": 120,
+      "prompt": "Output ONLY valid JSON with keys status (string 'ok') and dim (integer 768). No markdown fences.",
+      "expect_json": {
+        "status": "ok",
+        "dim": 768
+      }
+    },
+    {
+      "id": "b3_rlm",
+      "name": "Recursive Reasoning / Error Gradient",
+      "model": "auto:reasoning",
+      "weight": 0.2,
+      "max_tokens_out": 260,
+      "prompt": "If error rate e_{t-1} = 0.40 and e_t = 0.25, compute delta_e = e_t - e_{t-1}. Reply in one line strictly formatted as: delta_e=<number> | <IMPROVED or REGRESSED>",
+      "must_contain": ["-0.15", "IMPROVED"]
+    },
+    {
+      "id": "b4_prompt_factorization",
+      "name": "Prompt Factorization",
+      "model": "auto:fast",
+      "weight": 0.2,
+      "max_tokens_out": 220,
+      "prompt": "Split this task into exactly 3 bullet steps labeled INPUT, GATE, OUTPUT: Validate a public benchmark JSON before logging telemetry.",
+      "must_contain": ["INPUT", "GATE", "OUTPUT"]
+    },
+    {
+      "id": "b5_tight_budget_recovery",
+      "name": "Tight-Budget Recovery",
+      "model": "auto:reasoning",
+      "weight": 0.2,
+      "max_tokens_out": 160,
+      "prompt": "Gatekeeper policy order: Step 3a = COMPACT_QDRANT first; Step 3b = REROUTE_LIGHT only if still over cap. A DAG node requests 5200 tokens_in while the cap is 4000. State the exact FIRST interception action in one short sentence.",
+      "must_contain": ["COMPACT_QDRANT"]
+    }
+  ]
+}
