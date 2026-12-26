@@ -6,6 +6,7 @@ provider readiness, hypotheses, and postmortems.
 """
 from __future__ import annotations
 
+import os
 import json
 import shutil
 import sys
@@ -34,13 +35,21 @@ def read_dotenv(path: Path) -> dict[str, str]:
 
 
 def load_qdrant_creds() -> tuple[str, str]:
+    cloud_url = ""
+    api_key = os.environ.get("QDRANT_API_KEY", "").strip()
     for fname in (".env", ".env.local", ".env.vercel"):
         env = read_dotenv(REPO_ROOT / fname)
-        url = env.get("QDRANT_URL", "").rstrip("/")
-        key = env.get("QDRANT_API_KEY", "")
-        if url and key:
-            return url, key
-    return "", ""
+        u = env.get("QDRANT_URL", "").rstrip("/")
+        if u.startswith("https://") and not cloud_url:
+            cloud_url = u
+        k = env.get("QDRANT_API_KEY", "").strip()
+        if k and not api_key:
+            api_key = k
+    if not cloud_url:
+        u_env = os.environ.get("QDRANT_URL", "").rstrip("/")
+        if u_env.startswith("https://"):
+            cloud_url = u_env
+    return cloud_url, api_key
 
 
 def sync_to_drive() -> dict:
