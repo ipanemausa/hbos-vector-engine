@@ -9,6 +9,7 @@ Bóveda Media Vault, métricas físicas y política de Cero Costo en:
 - canon_video_hbos (384D)
 """
 
+import os
 import sys
 import json
 import uuid
@@ -19,7 +20,7 @@ from datetime import datetime, timezone
 
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
-QDRANT_LOCAL_URL = "http://127.0.0.1:6333"
+QDRANT_LOCAL_URL = os.environ.get("QDRANT_URL", "")
 
 def deterministic_vector(text: str, dim: int) -> list:
     vec = []

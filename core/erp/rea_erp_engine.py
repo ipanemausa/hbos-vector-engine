@@ -380,10 +380,10 @@ class HBOSGlobalERP:
     automated Credit Notes & Rectifying Invoices, Qdrant Vector Sync, and corporate PDF generation.
     """
 
-    def __init__(self, db_path: str = "data/hbos_erp_rea.db", qdrant_url: str = "http://127.0.0.1:6333"):
+    def __init__(self, db_path: str = "data/hbos_erp_rea.db", qdrant_url: str | None = None):
         os.makedirs(os.path.dirname(os.path.abspath(db_path)), exist_ok=True)
         self.db_path = db_path
-        self.qdrant_url = qdrant_url
+        self.qdrant_url = qdrant_url or os.environ.get("QDRANT_URL", "")
         self._init_database()
 
     def _get_conn(self) -> sqlite3.Connection:

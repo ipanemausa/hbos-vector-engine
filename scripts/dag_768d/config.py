@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import urllib.request
 from pathlib import Path
 
@@ -23,7 +24,7 @@ VAULT_MP4 = Path(r"G:\My Drive\HBOS_Qdrant_Engine\03_MEDIA_VAULT_FINAL\EQUIPO-DE
 LOCAL_TEMP = Path(r"c:\Users\ipane\hbos-deploy\hbos-vector-engine\temp_dag_768d")
 ARTIFACT_DIR = Path(r"C:\Users\ipane\.gemini\antigravity\brain\3a88e6c0-318e-4f8a-8863-d832dd8a3e83")
 
-QDRANT_URL = "http://localhost:6333"
+QDRANT_URL = os.environ.get("QDRANT_URL", "")
 QDRANT_COLLECTION = "hbos_equipo_agentes_768"
 QDRANT_CANON_COLLECTION = "canon_video_hbos_r768"
 

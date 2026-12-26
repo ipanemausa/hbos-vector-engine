@@ -50,7 +50,7 @@ class HBOSGlobalSystemMaster:
         if os.path.exists(db_file):
             os.remove(db_file)
 
-        erp = HBOSGlobalERP(db_path=db_file, qdrant_url="http://127.0.0.1:6333")
+        erp = HBOSGlobalERP(db_path=db_file, qdrant_url=os.environ.get("QDRANT_URL", ""))
         qdrant_sync = erp.sync_qdrant_schemas_and_rules()
 
         issuer = erp.register_agent(
