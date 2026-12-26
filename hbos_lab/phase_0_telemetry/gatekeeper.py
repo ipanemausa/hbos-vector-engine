@@ -264,12 +264,15 @@ def run_guarded_call(
     sensitivity: str = "public",
     dry_run: bool = False,
     run_id: str | None = None,
-    timeout_s: int = 45,
+    timeout_s: int | None = None,
     fallback_model: str | None = None,
-    temperature: float = 0.0,
+    temperature: float | None = None,
 ) -> dict[str, Any]:
     contract = load_contract()
     selected_model = model or contract["default_model"]
+    eff_timeout = int(timeout_s if timeout_s is not None else contract.get("default_timeout_s", 8))
+    eff_fallback = fallback_model if fallback_model is not None else contract.get("fallback_model")
+    eff_temp = float(temperature if temperature is not None else contract.get("default_temperature", 0.0))
     rid = run_id or uuid.uuid4().hex[:12]
     ts = datetime.now(timezone.utc).isoformat()
     est = estimate_preflight(prompt, agent, requested_max_out, contract)
@@ -285,27 +288,27 @@ def run_guarded_call(
             prompt=prompt,
             model=target_model,
             max_tokens_out=est["est_tokens_out"],
-            timeout_s=timeout_s,
-            temperature=temperature,
+            timeout_s=eff_timeout,
+            temperature=eff_temp,
         )
         tok_in = real_in or est["est_tokens_in"]
         tok_out = real_out
-        if not ok and fallback_model and fallback_model != target_model:
+        if not ok and eff_fallback and eff_fallback != target_model:
             first_lat = latency_ms
             ok2, text2, in2, out2, lat2 = dispatch_freellmapi(
                 prompt=prompt,
-                model=fallback_model,
+                model=eff_fallback,
                 max_tokens_out=est["est_tokens_out"],
-                timeout_s=timeout_s,
-                temperature=temperature,
+                timeout_s=eff_timeout,
+                temperature=eff_temp,
             )
-            target_model = fallback_model
+            target_model = eff_fallback
             ok = ok2
             output_text = text2
             tok_in = in2 or tok_in
             tok_out = out2
             latency_ms = round(first_lat + lat2, 1)
-            reason = f"FALLBACK:{fallback_model}" if ok else f"FALLBACK_ERR:{text2[:160]}"
+            reason = f"FALLBACK:{eff_fallback}" if ok else f"FALLBACK_ERR:{text2[:160]}"
         status = "OK" if ok else "ERR"
         if not ok and not reason.startswith("FALLBACK_ERR"):
             reason = output_text[:200]
