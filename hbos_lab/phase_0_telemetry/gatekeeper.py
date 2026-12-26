@@ -28,6 +28,8 @@ LAB_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = LAB_DIR.parent
 TELEMETRY_PATH = LAB_DIR / "phase_0_telemetry" / "telemetry.jsonl"
 CONTRACT_PATH = LAB_DIR / "phase_0_telemetry" / "dag_contract.json"
+CIRCUIT_STATE_PATH = LAB_DIR / "phase_0_telemetry" / "circuit_state.json"
+CIRCUIT_COOLDOWN_S = 180
 
 
 class _MEMORYSTATUSEX(ctypes.Structure):
@@ -176,6 +178,26 @@ def evaluate_gate(
     return "PASS", model, "OK"
 
 
+def _load_circuit_state() -> dict[str, float]:
+    if not CIRCUIT_STATE_PATH.is_file():
+        return {}
+    try:
+        return json.loads(CIRCUIT_STATE_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _trip_circuit(model: str) -> None:
+    state = _load_circuit_state()
+    state[model] = time.time() + CIRCUIT_COOLDOWN_S
+    CIRCUIT_STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+
+def _is_circuit_open(model: str) -> bool:
+    state = _load_circuit_state()
+    return float(state.get(model, 0.0)) > time.time()
+
+
 def log_telemetry(row: dict[str, Any]) -> None:
     TELEMETRY_PATH.parent.mkdir(parents=True, exist_ok=True)
     schema = (
@@ -284,6 +306,9 @@ def run_guarded_call(
     output_text = ""
 
     if status == "PASS" and not dry_run:
+        if _is_circuit_open(target_model) and eff_fallback and eff_fallback != target_model:
+            target_model = eff_fallback
+            reason = f"CIRCUIT_OPEN_REROUTE:{eff_fallback}"
         ok, output_text, real_in, real_out, latency_ms = dispatch_freellmapi(
             prompt=prompt,
             model=target_model,
@@ -293,6 +318,8 @@ def run_guarded_call(
         )
         tok_in = real_in or est["est_tokens_in"]
         tok_out = real_out
+        if not ok and ("429" in output_text or "timed out" in output_text.lower()):
+            _trip_circuit(target_model)
         if not ok and eff_fallback and eff_fallback != target_model:
             first_lat = latency_ms
             ok2, text2, in2, out2, lat2 = dispatch_freellmapi(
