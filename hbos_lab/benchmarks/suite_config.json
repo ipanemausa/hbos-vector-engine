@@ -1,12 +1,12 @@
 {
-  "suite_version": "0.2.0",
+  "suite_version": "0.4.0",
   "sensitivity": "public",
   "provider": "freellmapi",
   "benchmarks": [
     {
       "id": "b1_compaction",
       "name": "Context Compaction",
-      "model": "auto:fast",
+      "model": "auto:reasoning",
       "weight": 0.2,
       "max_tokens_out": 200,
       "prompt": "Summarize the following 3 facts into one compact sentence preserving every number: Fact A: port 3001 serves FreeLLMAPI. Fact B: vector dim is 768. Fact C: RAM abort floor is 768 MB.",
@@ -15,7 +15,7 @@
     {
       "id": "b2_json",
       "name": "Strict JSON Compliance",
-      "model": "auto:fast",
+      "model": "auto:reasoning",
       "weight": 0.2,
       "max_tokens_out": 120,
       "prompt": "Output ONLY valid JSON with keys status (string 'ok') and dim (integer 768). No markdown fences.",
@@ -36,10 +36,10 @@
     {
       "id": "b4_prompt_factorization",
       "name": "Prompt Factorization",
-      "model": "auto:fast",
+      "model": "auto:reasoning",
       "weight": 0.2,
-      "max_tokens_out": 220,
-      "prompt": "Split this task into exactly 3 bullet steps labeled INPUT, GATE, OUTPUT: Validate a public benchmark JSON before logging telemetry.",
+      "max_tokens_out": 260,
+      "prompt": "Split this task into exactly 3 concise one-line bullets labeled INPUT:, GATE:, OUTPUT: (no extra prose): Validate a public benchmark JSON before logging telemetry.",
       "must_contain": ["INPUT", "GATE", "OUTPUT"]
     },
     {

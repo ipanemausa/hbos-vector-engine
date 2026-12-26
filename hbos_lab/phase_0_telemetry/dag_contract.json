@@ -1,9 +1,9 @@
 {
-  "lab_version": "1.0.0",
+  "lab_version": "1.1.0",
   "primary_provider": "freellmapi",
-  "default_model": "auto:fast",
+  "default_model": "auto:reasoning",
   "light_fallback_model": "auto:fast",
-  "fallback_model": "auto:reasoning",
+  "fallback_model": "auto:fast",
   "default_timeout_s": 8,
   "default_temperature": 0.0,
   "compact_prompts_enabled": true,
