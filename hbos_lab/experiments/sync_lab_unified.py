@@ -108,11 +108,11 @@ def sync_to_qdrant_directorio() -> dict:
         "drive_sync_path": str(DRIVE_SYNC_DIR),
         "secrets_included": False,
     }
-    # Zero-vector upsert preserves existing 768d schema with zero mutation
+    # Zero-vector upsert matching live hbos_directorio dim (384d) — zero schema mutation
     body = json.dumps({
         "points": [{
             "id": QDRANT_POINT_ID,
-            "vector": [0.0] * 768,
+            "vector": [0.0] * 384,
             "payload": payload,
         }]
     }).encode("utf-8")
