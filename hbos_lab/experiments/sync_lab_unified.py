@@ -59,6 +59,7 @@ def sync_to_drive() -> dict:
     copied: list[str] = []
 
     for src in (
+        LAB_DIR / "PIPELINE_MASTER.md",
         LAB_DIR / "phase_0_telemetry" / "provider_readiness.json",
         LAB_DIR / "phase_0_telemetry" / "dag_contract.json",
         LAB_DIR / "experiments" / "hypotheses.jsonl",
