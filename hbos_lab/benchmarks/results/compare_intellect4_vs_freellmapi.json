@@ -1,0 +1,60 @@
+{
+  "model": "prime-intellect/intellect-4:free",
+  "key_source_file": ".env.vercel",
+  "sensitivity": "public_only",
+  "ts": "2026-12-26T06:42:39.348912+00:00",
+  "weighted_pass_rate": 0.0,
+  "e_t": 1.0,
+  "delta_e_vs_freellmapi_v1": 1.0,
+  "total_latency_ms": 3724.6,
+  "delta_latency_ms_vs_freellmapi_v1": -229.4,
+  "total_tokens_in": 124,
+  "total_tokens_out": 380,
+  "benchmarks": [
+    {
+      "id": "b1_compaction",
+      "status": "HTTP_429",
+      "score": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 526.4,
+      "note": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your"
+    },
+    {
+      "id": "b2_json",
+      "status": "HTTP_429",
+      "score": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 382.1,
+      "note": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your"
+    },
+    {
+      "id": "b3_rlm",
+      "status": "HTTP_429",
+      "score": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 361.6,
+      "note": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your"
+    },
+    {
+      "id": "b4_prompt_factorization",
+      "status": "OK",
+      "score": 0.0,
+      "tokens_in": 44,
+      "tokens_out": 220,
+      "latency_ms": 1392.6,
+      "note": "empty_output"
+    },
+    {
+      "id": "b5_tight_budget_recovery",
+      "status": "OK",
+      "score": 0.0,
+      "tokens_in": 80,
+      "tokens_out": 160,
+      "latency_ms": 1061.9,
+      "note": "empty_output"
+    }
+  ]
+}
