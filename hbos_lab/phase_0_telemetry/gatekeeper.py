@@ -198,6 +198,34 @@ def _is_circuit_open(model: str) -> bool:
     return float(state.get(model, 0.0)) > time.time()
 
 
+def compact_via_qdrant(prompt: str, max_chars: int = 1800) -> tuple[bool, str]:
+    """Read-only context compaction pulling top canonical notes from Qdrant Cloud."""
+    q_url = _read_dotenv_value("QDRANT_URL").rstrip("/")
+    q_key = _read_dotenv_value("QDRANT_API_KEY")
+    if not q_url.startswith("https://") or not q_key:
+        return False, prompt[:max_chars]
+    body = json.dumps({"limit": 3, "with_payload": True, "with_vector": False}).encode("utf-8")
+    req = urllib.request.Request(
+        f"{q_url}/collections/hbos_directorio/points/scroll",
+        data=body,
+        headers={"api-key": q_key, "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            pts = json.loads(resp.read().decode("utf-8")).get("result", {}).get("points", [])
+            snippets = []
+            for p in pts:
+                pl = p.get("payload", {})
+                title = pl.get("tipo") or pl.get("titulo") or pl.get("nombre") or str(p.get("id"))
+                snippets.append(f"[{title}] {str(pl)[:220]}")
+            header = "COMPACTED_VIA_QDRANT:\n" + "\n".join(snippets)
+            compacted = f"{header}\n\nTASK_EXCERPT:\n{prompt[:max_chars]}"
+            return True, compacted
+    except Exception:
+        return False, prompt[:max_chars]
+
+
 def log_telemetry(row: dict[str, Any]) -> None:
     TELEMETRY_PATH.parent.mkdir(parents=True, exist_ok=True)
     schema = (
@@ -304,6 +332,18 @@ def run_guarded_call(
     tok_out = 0
     latency_ms = 0.0
     output_text = ""
+
+    if status == "REROUTE_LIGHT":
+        compacted_ok, compacted_prompt = compact_via_qdrant(prompt)
+        est_after = estimate_preflight(compacted_prompt, agent, requested_max_out, contract)
+        if compacted_ok and est_after["est_tokens_in"] <= contract["global_limits"]["preflight_max_tokens_in"]:
+            prompt = compacted_prompt
+            est = est_after
+            reason = f"COMPACTED_VIA_QDRANT:{est['est_tokens_in']}_tok"
+            if not dry_run:
+                status = "PASS"
+            else:
+                status = "INTERCEPT_COMPACT"
 
     if status == "PASS" and not dry_run:
         if _is_circuit_open(target_model) and eff_fallback and eff_fallback != target_model:
