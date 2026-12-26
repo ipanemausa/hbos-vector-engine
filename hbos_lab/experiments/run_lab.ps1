@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+﻿#Requires -Version 7.0
 param(
     [switch]$DryRun,
     [string]$Model = ""
@@ -6,10 +6,18 @@ param(
 
 $ErrorActionPreference = "Stop"
 $LabRoot = Split-Path -Parent $PSScriptRoot
+$SmokeCheck = Join-Path $LabRoot "phase_0_telemetry\smoke_check.py"
 $Gatekeeper = Join-Path $LabRoot "phase_0_telemetry\gatekeeper.py"
 $EvalRunner = Join-Path $LabRoot "benchmarks\run_eval.py"
 
 Write-Host "=== HBOS Scientific Lab (Zero-Cost / No Docker / FreeLLMAPI-first) ===" -ForegroundColor Cyan
+
+# Step 0: Automated anti-drift smoke check (.env, FreeLLMAPI :3001, Qdrant Cloud, Drive)
+python $SmokeCheck
+if ($LASTEXITCODE -ne 0 -and -not $DryRun) {
+    Write-Error "smoke_check.py failed — fix drift before running lab."
+    exit 1
+}
 
 # Check OS free RAM before dispatching
 $os = Get-CimInstance Win32_OperatingSystem
