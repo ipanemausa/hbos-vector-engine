@@ -1,0 +1,74 @@
+[
+  {
+    "name": "hbos-agent-fl",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-agent-ga",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-agent-gaisa",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-agent-go",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-agent-vca",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-agent-ytda",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-model-flow",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-model-gemini",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-model-muse",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-model-openai",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos-transcripciones",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  },
+  {
+    "name": "hbos_geo_global",
+    "dim": 384,
+    "points": 0,
+    "status": "ok"
+  }
+]
