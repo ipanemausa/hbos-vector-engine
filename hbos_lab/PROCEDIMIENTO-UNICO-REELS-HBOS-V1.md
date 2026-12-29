@@ -9,3 +9,4 @@
 - **Canales verificados (`ΔE=0.00`):** Facebook `Guía Hoy` (`1378792438655305`), YouTube `HBOS Quadrant` (`UCWfhfFmXyZHTOPyG6HVT6Kg`), TikTok `@guia.hoy`, LinkedIn `https://www.linkedin.com/in/guillermo-alonso-hoyos-1458183aa/`, Instagram `guillermoh356` (iPhone `5G`).
 - **Publicación:** `AI-info = ON` antes de publicar; **un canal caído no frena a los demás**.
 - **Nota de subida automática (`2026-12-29`):** `chrome_devtools` MCP `upload_file` exige agregar la carpeta del Vault a sus `workspace roots` (o migrar a APIs oficiales) — **cero bypass**.
+- **`REEL INDEPENDENCE LAW` (`2026-12-29`):** cada Reel es 100 % independiente (fecha, tema, guion, carpeta, archivo, metadata y URLs propias; `Phase 0` valida vs día anterior o `HALT`; temporales previos borrados).
