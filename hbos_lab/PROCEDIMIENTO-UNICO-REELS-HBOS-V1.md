@@ -10,3 +10,8 @@
 - **Publicación:** `AI-info = ON` antes de publicar; **un canal caído no frena a los demás**.
 - **Nota de subida automática (`2026-12-29`):** `chrome_devtools` MCP `upload_file` exige agregar la carpeta del Vault a sus `workspace roots` (o migrar a APIs oficiales) — **cero bypass**.
 - **`REEL INDEPENDENCE LAW` (`2026-12-29`):** cada Reel es 100 % independiente (fecha, tema, guion, carpeta, archivo, metadata y URLs propias; `Phase 0` valida vs día anterior o `HALT`; temporales previos borrados).
+- **`THUMBNAIL LAW` (`2026-12-29`):** todo video/Short en **cada red** DEBE llevar una portada/miniatura Nano Banana `9:16` dedicada (referencia: `GUIAHOY_2026-12-29_DeepMind_3_Frenos_THUMBNAIL_9x16.jpg`) con:
+  1. **Badge de tema** arriba (`#FFE600`), **título grande legible en móvil** (ortografía verificada), **imagen central Neon 3D de alto impacto** (`0` logos, `0` avatares/mascota falsos) y **footer de marca/modelos**.
+  2. **Cero flash frame / cero `fade-in` desde negro:** la portada se inserta **`1.5 s` en el fotograma 1** con corte directo al primer clip en movimiento, y además se sube en el campo de portada/miniatura de cada plataforma/API (`YT thumbnail`, `FB cover`, `TikTok cover`, `LinkedIn`, `IG cover`).
+  3. **Generada en fase de producción**, validada en QA y medida en tabla `ΔE` (`thumbnail` por red = `0.00` con evidencia o punto de corte exacto).
+- **Reglas anti-interferencia (`2026-12-29`):** cero `OpenClaw` (solo proyecto GCP **`hbos-quadrant`** en `C:\Users\ipane\.hbos_secrets\`); abrir siempre URLs de canales HBOS con **`chrome.exe --profile-directory="Profile 22"`** (nunca Edge por defecto).
