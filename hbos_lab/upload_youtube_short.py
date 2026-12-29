@@ -15,7 +15,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
-DEFAULT_CLIENT_SECRETS = Path(r"C:\Users\ipane\openclaw-operativo-2026\config\client_secrets.json")
+DEFAULT_CLIENT_SECRETS = Path(r"C:\Users\ipane\.hbos_secrets\client_secrets_hbos.json")
 TOKEN_DIR = Path(r"C:\Users\ipane\.hbos_secrets")
 TOKEN_PATH = TOKEN_DIR / "yt_token.json"
 
@@ -28,8 +28,19 @@ def get_service():
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
         else:
+            import subprocess
+            import webbrowser
+
+            class Profile22Browser(webbrowser.BaseBrowser):
+                def open(self, url, new=0, autoraise=True):
+                    chrome = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+                    subprocess.Popen([chrome, "--profile-directory=Profile 22", url])
+                    print("OPENED_IN_PROFILE_22=True", flush=True)
+                    return True
+
+            webbrowser.register("profile22", None, Profile22Browser())
             flow = InstalledAppFlow.from_client_secrets_file(str(DEFAULT_CLIENT_SECRETS), SCOPES)
-            creds = flow.run_local_server(port=0, open_browser=True)
+            creds = flow.run_local_server(port=0, open_browser=True, browser="profile22")
         TOKEN_PATH.write_text(creds.to_json(), encoding="utf-8")
     return build("youtube", "v3", credentials=creds)
 
