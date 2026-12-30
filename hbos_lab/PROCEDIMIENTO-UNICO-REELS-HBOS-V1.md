@@ -14,8 +14,10 @@
   1. **Badge de tema** arriba (`#FFE600`), **título grande legible en móvil** (ortografía verificada), **imagen central Neon 3D de alto impacto** (`0` logos, `0` avatares/mascota falsos) y **footer de marca/modelos**.
   2. **Cero flash frame / cero `fade-in` desde negro:** la portada se inserta **`1.5 s` en el fotograma 1** con corte directo al primer clip en movimiento, y además se sube en el campo de portada/miniatura de cada plataforma/API (`YT thumbnail`, `FB cover`, `TikTok cover`, `LinkedIn`, `IG cover`).
   3. **Generada en fase de producción**, validada en QA y medida en tabla `ΔE` (`thumbnail` por red = `0.00` con evidencia o punto de corte exacto).
-- **`BRAND SEAL LAW` (`Guía Hoy`, `2026-12-29`):** todo video/Short DEBE llevar visible el **sello oficial de `Guía Hoy`** (overlay limpio en esquina segura durante todo el video y/o en portada). Ruta exacta del archivo PNG/SVG oficial pendiente de confirmar en `HBOS Quadrant` / Drive antes del próximo render (`V7+`).
-- **`BILINGUAL SCHEDULE LAW` (`ES + EN`, `2026-12-29`):** cada día se publican **2 versiones del mismo reel** a distintas horas del día — **1 en español (`ES`)** y **1 en inglés (`EN`)**, cada una con su propia voz, subtítulos karaoke y portada Nano Banana en su idioma.
+- **`BRAND SEAL LAW` (`Guía Hoy`, `2026-12-29`):** todo video/Short DEBE llevar visible el **sello oficial de `Guía Hoy`**: `G:\My Drive\HBOS_Qdrant_Engine\MARCA_GUIA_HOY\SELLO-GUIA-HOY-OFICIAL-v7.webp` (PNG en `RESPALDOS-DIA-2026-12-03\reel-3-movimiento\sello-v7.png`).
+- **`BILINGUAL SCHEDULE LAW` (`ES + EN`, `2026-12-30`):** cada día se publican **2 versiones del mismo reel** a distintas horas del día — **1 en español (`ES`)** y **1 en inglés (`EN`)**, con **2 portadas Nano Banana SEPARADAS** (nunca reusar portada `ES` en `EN`), **2 voces (`es-CO-GonzaloNeural` y `en-US-GuyNeural`)**, **2 karaokes `#FFE600`**, y **5 hashtags paraguas SEPARADOS por idioma**:
+  - `ES`: `#InteligenciaArtificial #<Tema> #EducacionYEmpresa #InnovacionPublica #GuiaHoy`
+  - `EN`: `#ArtificialIntelligence #<Tema> #EducationAndBusiness #PublicInnovation #HBOSQuadrant`
 - **`LONG-FORM YOUTUBE LAW` (`~10 min`, `2026-12-29`):** además de los Reels/Shorts `9:16` para los **5 canales**, en **YouTube (`HBOS Quadrant`)** se produce y publica una **versión larga ampliada (`~10 min`, `16:9`)** profundizando en el tema del día.
 - **`MASTER VIDEO PROMPT` (`PERMANENTE`, `2026-12-30`):**
   1. **Fase 0:** leer Master Memory, `RAM/load` (secuencial si `< 2 GB`), verificar independencia (`ID/fecha/tema != ayer`).
