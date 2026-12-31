@@ -26,3 +26,7 @@
   4. **Fase 3 (QA ciego):** verificar movimiento, audio completo, karaoke, portada, `AI-info ON` y `R30=0`. Mostrar a Guillermo en pantalla antes de subir cuando lo pida.
   5. **Fase 4 (Publicación):** APIs oficiales `$0` (`YT`, `FB`, `TikTok`, `LinkedIn`, `IG`), URLs en vivo abiertas en Chrome `Profile 22`.
 - **Reglas anti-interferencia (`2026-12-29`):** cero `OpenClaw` (solo proyecto GCP **`hbos-quadrant`** en `C:\Users\ipane\.hbos_secrets\`); abrir siempre URLs de canales HBOS con **`chrome.exe --profile-directory="Profile 22"`** (nunca Edge por defecto).
+- **TikTok Developer App (`R30=0`, `2026-12-31`):** App `HBOS Quadrant`, ID público `7724766948634937352`, URL `https://developers.tiktok.com/app/7724766948634937352/pending`, estado `Draft` (cero claves/secretos en repo ni Drive).
+  - Productos requeridos: `Login Kit` (`user.info.basic`) + `Content Posting API` (`video.upload`).
+  - Campos fijos: `Terms` `https://ipanemausa.github.io/hbos-vector-engine/terms.html` | `Privacy` `https://ipanemausa.github.io/hbos-vector-engine/privacy.html` | `Platforms`: `Desktop` | `Description`: `Automated short-form technology and applied AI educational video publishing tool for HBOS Quadrant and Guia Hoy channels`.
+  - Archivos listos en `Downloads\`: `sello-guia-hoy-1024.png` (`1024x1024`) + `tiktok_demo_hbos.mp4` (`2.53 MB`). Pendiente `Category` + subida manual de ambos archivos + `App Review` de TikTok.
